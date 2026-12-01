@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050814">
+<title>NAISHA Client — Night Flower</title>
+<style>
+:root{--bg:#050814;--panel:#0a1022;--panel2:#0f1833;--blue:#2563eb;--navy:#1e3a8a;--sky:#60a5fa;--text:#eef4ff;--muted:#94a3b8;--line:rgba(59,130,246,.24);--glow:0 0 32px rgba(37,99,235,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#11224d 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#60a5fa 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent 80%)}
+a{color:inherit;text-decoration:none}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(20px,6vw,90px);border-bottom:1px solid var(--line);background:rgba(5,8,20,.82);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.18em;font-size:19px}.mark{width:34px;height:34px;display:inline-grid;place-items:center;filter:drop-shadow(0 0 10px rgba(59,130,246,.55))}
+.navlinks{display:flex;align-items:center;gap:25px}.navlinks button,.lang button{border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;transition:.2s}.navlinks button{font-size:13px;letter-spacing:.04em}.navlinks button:hover,.navlinks button.active,.lang button.active{color:#93c5fd;text-shadow:0 0 14px var(--blue)}
+.right{display:flex;align-items:center;gap:17px}.lang{display:flex;gap:5px;font-size:12px}.lang button{padding:7px 8px;border:1px solid transparent;border-radius:7px}.lang button.active{border-color:var(--line);background:#0d1730}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px}
+main{max-width:1180px;margin:auto;padding:0 28px}.page{display:none;min-height:calc(100vh - 76px);padding:75px 0 90px;animation:fade .35s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:82px 0 76px;position:relative}.eyebrow{color:#60a5fa;text-transform:uppercase;letter-spacing:.28em;font-size:11px;font-weight:700}.hero-logo{margin:24px auto 12px;display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 0 28px rgba(37,99,235,.48))}.hero-logo svg{width:clamp(120px,18vw,175px);height:auto}.hero h1{font-size:clamp(42px,7vw,76px);letter-spacing:.24em;margin:18px 0 14px;font-weight:300}.hero p{color:var(--muted);font-size:16px;max-width:610px;margin:0 auto;line-height:1.8}.actions{display:flex;justify-content:center;gap:13px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--blue);background:linear-gradient(135deg,#1d4ed8,#172554);color:white;padding:13px 23px;border-radius:8px;font-weight:750;letter-spacing:.03em;cursor:pointer;box-shadow:var(--glow);transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.18)}.btn.secondary{background:transparent;color:#bfdbfe;border-color:var(--line);box-shadow:none}
+.section-head{text-align:center;margin-bottom:35px}.section-head h2{font-size:clamp(30px,5vw,48px);margin:10px 0;letter-spacing:.04em}.section-head p{color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,rgba(14,23,48,.94),rgba(7,11,24,.94));border:1px solid var(--line);border-radius:15px;padding:24px;box-shadow:var(--glow)}.card .ico{font-size:24px;color:#60a5fa}.card h3{margin:13px 0 8px}.card p{color:var(--muted);line-height:1.65;font-size:14px;margin:0}
+.showcase{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.mock{min-height:270px;border:1px solid var(--line);border-radius:15px;background:radial-gradient(circle at 50% 45%,#172c66,#0c1530 55%,#050814);display:grid;place-items:center;text-align:center;padding:24px;box-shadow:var(--glow)}.mock strong{font-size:clamp(26px,4vw,44px);letter-spacing:.12em;text-shadow:0 0 22px #3b82f6}.mock small{display:block;color:#93c5fd;margin-top:12px;letter-spacing:.15em}.price-grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:18px;max-width:760px;margin:35px auto}.price{position:relative;text-align:center;padding:32px 24px}.price.featured{border-color:#3b82f6;box-shadow:0 0 45px rgba(37,99,235,.22)}.price .amount{font-size:58px;font-weight:850;margin:14px 0 3px;letter-spacing:-.05em}.price .sub{color:var(--muted);font-size:13px}.tag{display:inline-block;border:1px solid var(--line);color:#93c5fd;border-radius:99px;padding:6px 10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.note{max-width:760px;margin:10px auto;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
+.video-box{max-width:850px;margin:30px auto;aspect-ratio:16/9;border:1px dashed #2563eb;border-radius:16px;background:linear-gradient(135deg,#0d193a,#050814);display:grid;place-items:center;text-align:center;color:#93c5fd;padding:20px}.video-box span{font-size:42px;display:block;margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#64748b;font-size:12px}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:75px;left:0;right:0;padding:18px 24px;background:#070c1c;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.cards{grid-template-columns:1fr}.showcase{grid-template-columns:1fr}.hero{padding:65px 0}.page{padding:55px 0}.nav{padding:0 18px}}
+@media(max-width:520px){.price-grid{grid-template-columns:1fr}.brand{font-size:15px}.right{gap:8px}.hero h1{letter-spacing:.13em}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="naishaBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <g id="naishaFlower" fill="none" stroke="url(#naishaBlue)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 30 C115 52 115 74 100 94 C85 74 85 52 100 30 Z"/>
+      <path d="M100 94 C112 70 130 56 146 56 C140 74 124 88 100 94 Z"/>
+      <path d="M100 94 C126 84 148 86 164 96 C148 110 124 108 100 94 Z"/>
+      <path d="M100 98 C126 106 142 126 144 148 C124 140 108 122 100 98 Z"/>
+      <path d="M100 94 C88 70 70 56 54 56 C60 74 76 88 100 94 Z"/>
+      <path d="M100 94 C74 84 52 86 36 96 C52 110 76 108 100 94 Z"/>
+      <path d="M100 98 C74 106 58 126 56 148 C76 140 92 122 100 98 Z"/>
+      <path d="M100 104 C110 120 110 138 100 152 C90 138 90 120 100 104 Z"/>
+      <line x1="100" y1="152" x2="100" y2="178"/>
+    </g>
+  </defs>
+</svg>
+<header class="nav">
+  <a class="brand" href="#" onclick="showPage('home');return false"><span class="mark"><svg viewBox="0 0 200 200" width="32" height="32"><use href="#naishaFlower"/></svg></span><span>NAISHA</span></a>
+  <nav class="navlinks" id="navlinks">
+    <button data-page="home" class="active" data-i18n="home">Home</button>
+    <button data-page="showcase" data-i18n="showcase">Showcase</button>
+    <button data-page="features" data-i18n="features">Features</button>
+    <button data-page="purchase" data-i18n="purchase">Purchase</button>
+    <button data-page="youtube" data-i18n="youtube">YouTube</button>
+    <button data-page="discord" data-i18n="discord">Discord</button>
+  </nav>
+  <div class="right">
+    <div class="lang"><button id="enBtn">EN</button><button id="esBtn">ES</button></div>
+    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">The night flower</div>
+    <div class="hero-logo"><svg viewBox="0 0 200 200"><use href="#naishaFlower"/></svg></div>
+    <h1>NAISHA</h1>
+    <p data-i18n="heroText">A distinctive Minecraft client experience. Built around a clean midnight-blue interface, a refined identity, and a focus on customization.</p>
+    <div class="actions"><button class="btn" onclick="showPage('showcase')" data-i18n="explore">Explore the client</button><button class="btn secondary" onclick="showPage('purchase')" data-i18n="getAccess">Get access</button></div>
+  </div>
+  <div class="section-head"><div class="eyebrow" data-i18n="builtDifferent">Built to stand out</div><h2 data-i18n="experience">The NAISHA experience</h2><p data-i18n="experienceText">A deep midnight interface with a distinct dark-blue signature.</p></div>
+  <div class="cards">
+    <article class="card"><div class="ico">✦</div><h3 data-i18n="identity">Distinct identity</h3><p data-i18n="identityText">A recognizable visual style, from the night-flower emblem to the interface.</p></article>
+    <article class="card"><div class="ico">◈</div><h3 data-i18n="custom">Customization</h3><p data-i18n="customText">A client experience designed to make your setup feel your own.</p></article>
+    <article class="card"><div class="ico">⌁</div><h3 data-i18n="updates">Updates</h3><p data-i18n="updatesText">A place for announcements, release notes, and future improvements.</p></article>
+  </div>
+</section>
+<section class="page" id="showcase">
+  <div class="section-head"><div class="eyebrow">NAISHA / MEDIA</div><h2 data-i18n="showcaseTitle">Showcase</h2><p data-i18n="showcaseText">A first look at the NAISHA visual identity. Add your new client screenshots and gameplay clips here once ready.</p></div>
+  <div class="showcase"><div class="mock"><div><strong>NAISHA</strong><small data-i18n="gameplayPreview">GAMEPLAY PREVIEW</small></div></div><div class="mock"><div><svg viewBox="0 0 200 200" width="96" height="96"><use href="#naishaFlower"/></svg><small data-i18n="clientPreview">CLIENT INTERFACE PREVIEW</small></div></div></div>
+</section>
+<section class="page" id="features">
+  <div class="section-head"><div class="eyebrow">NAISHA / DETAILS</div><h2 data-i18n="featuresTitle">Features</h2><p data-i18n="featuresText">A quick overview. Add the exact modules and supported Minecraft versions here before publishing.</p></div>
+  <div class="cards">
+    <article class="card"><div class="ico">◉</div><h3 data-i18n="interface">Modern interface</h3><p data-i18n="interfaceText">A clean layout with a consistent dark-blue theme.</p></article>
+    <article class="card"><div class="ico">⚙</div><h3 data-i18n="settings">Configurable settings</h3><p data-i18n="settingsText">Present the settings and customization options available in your build.</p></article>
+    <article class="card"><div class="ico">⬡</div><h3 data-i18n="compatibility">Compatibility</h3><p data-i18n="compatibilityText">List tested versions, loaders, and requirements once confirmed.</p></article>
+  </div>
+</section>
+<section class="page" id="purchase">
+  <div class="section-head"><div class="eyebrow">NAISHA / ACCESS</div><h2 data-i18n="purchaseTitle">Choose your access</h2><p data-i18n="purchaseText">One-time payment. Your displayed price follows the selected site language.</p></div>
+  <div class="price-grid">
+    <article class="card price"><span class="tag">ENGLISH</span><div class="amount">$15</div><div class="sub" data-i18n="oneTime">One-time payment</div><p style="margin:18px 0;color:var(--muted);font-size:13px" data-i18n="englishPrice">For English-language visitors</p><button class="btn" onclick="goCheckout()" data-i18n="buyNow">Buy now</button></article>
+    <article class="card price featured"><span class="tag">ESPAÑOL</span><div class="amount">$10</div><div class="sub" data-i18n="oneTimeEs">Pago único</div><p style="margin:18px 0;color:var(--muted);font-size:13px" data-i18n="spanishPrice">Precio especial para visitantes en español</p><button class="btn" onclick="goCheckout()" data-i18n="buyNowEs">Comprar</button></article>
+  </div>
+  <p class="note" data-i18n="priceNote">Language-based display only: visitors can switch EN / ES manually. Before launch, connect a secure checkout and publish clear eligibility, refund, and support terms. Do not use language as a proxy for someone's country.</p>
+</section>
+<section class="page" id="checkout">
+  <div class="section-head">
+    <div class="eyebrow">NAISHA / CHECKOUT</div>
+    <h2 data-i18n="checkoutTitle">Redirecting to Discord</h2>
+    <p data-i18n="checkoutText">All NAISHA Client purchases are handled directly through our official Discord server. Open a ticket there to complete your order.</p>
+  </div>
+  <div class="card" style="max-width:560px;margin:0 auto;text-align:center;padding:34px 26px">
+    <div class="ico" style="font-size:32px">↗</div>
+    <h3 data-i18n="checkoutCardTitle">You are being redirected to Discord</h3>
+    <p id="redirectStatus" style="margin:10px 0 22px"></p>
+    <div class="actions" style="margin-top:0">
+      <a class="btn" href="https://discord.gg/CjTkQGU3gb" target="_blank" rel="noopener noreferrer" data-i18n="checkoutBtn">Open Discord now</a>
+      <button class="btn secondary" onclick="cancelCheckout()" data-i18n="checkoutBack">Back</button>
+    </div>
+  </div>
+</section>
+<section class="page" id="youtube">
+  <div class="section-head"><div class="eyebrow">NAISHA / VIDEOS</div><h2>YouTube</h2><p data-i18n="youtubeText">Watch official showcases, gameplay previews, and update highlights on our channel.</p><div class="actions"><a class="btn" href="https://www.youtube.com/@NaishaClient" target="_blank" rel="noopener noreferrer" data-i18n="youtubeButton">Open YouTube</a></div></div>
+  <a class="video-box" href="https://www.youtube.com/@NaishaClient" target="_blank" rel="noopener noreferrer"><div><span>▶</span><strong data-i18n="youtubePlaceholder">@NaishaClient on YouTube</strong><p data-i18n="youtubeHint">Visit the official channel for upcoming videos and showcases.</p></div></a>
+</section>
+<section class="page" id="discord">
+  <div class="section-head"><div class="eyebrow">NAISHA / COMMUNITY</div><h2>Discord</h2><p data-i18n="discordText">Join the community for announcements, support, and updates.</p><div class="actions"><a class="btn" href="https://discord.gg/CjTkQGU3gb" target="_blank" rel="noopener noreferrer" data-i18n="discordButton">Open Discord</a></div></div>
+</section>
+</main>
+<footer>© <span id="year"></span> NAISHA Client · <span data-i18n="footer">Independent project. Not affiliated with Mojang or Microsoft.</span></footer>
+<script>
+const translations={
+en:{home:"Home",showcase:"Showcase",features:"Features",purchase:"Purchase",youtube:"YouTube",discord:"Discord",eyebrow:"The night flower",heroText:"A distinctive Minecraft client experience. Built around a clean midnight-blue interface, a refined identity, and a focus on customization.",explore:"Explore the client",getAccess:"Get access",builtDifferent:"Built to stand out",experience:"The NAISHA experience",experienceText:"A deep midnight interface with a distinct dark-blue signature.",identity:"Distinct identity",identityText:"A recognizable visual style, from the night-flower emblem to the interface.",custom:"Customization",customText:"A client experience designed to make your setup feel your own.",updates:"Updates",updatesText:"A place for announcements, release notes, and future improvements.",showcaseTitle:"Showcase",showcaseText:"A first look at the NAISHA visual identity. Add your new client screenshots and gameplay clips here once ready.",gameplayPreview:"GAMEPLAY PREVIEW",clientPreview:"CLIENT INTERFACE PREVIEW",featuresTitle:"Features",featuresText:"A quick overview. Add the exact modules and supported Minecraft versions here before publishing.",interface:"Modern interface",interfaceText:"A clean layout with a consistent dark-blue theme.",settings:"Configurable settings",settingsText:"Present the settings and customization options available in your build.",compatibility:"Compatibility",compatibilityText:"List tested versions, loaders, and requirements once confirmed.",purchaseTitle:"Choose your access",purchaseText:"One-time payment. Your displayed price follows the selected site language.",oneTime:"One-time payment",oneTimeEs:"One-time payment",englishPrice:"For English-language visitors",spanishPrice:"Special price for Spanish-language visitors",buyNow:"Buy now",buyNowEs:"Buy now",checkoutTitle:"Redirecting to Discord",checkoutText:"All NAISHA Client purchases are handled directly through our official Discord server. Open a ticket there to complete your order.",checkoutCardTitle:"You are being redirected to Discord",checkoutBtn:"Open Discord now",checkoutBack:"Back",priceNote:"Language-based display only: visitors can switch EN / ES manually. Before launch, connect a secure checkout and publish clear eligibility, refund, and support terms. Do not use language as a proxy for someone's country.",youtubeText:"Watch official showcases, gameplay previews, and update highlights on our channel.",youtubePlaceholder:"@NaishaClient on YouTube",youtubeHint:"Visit the official channel for upcoming videos and showcases.",youtubeButton:"Open YouTube",discordText:"Join the community for announcements, support, and updates.",discordButton:"Open Discord",footer:"Independent project. Not affiliated with Mojang or Microsoft."},
+es:{home:"Inicio",showcase:"Showcase",features:"Funciones",purchase:"Comprar",youtube:"YouTube",discord:"Discord",eyebrow:"La flor de la noche",heroText:"Una experiencia distintiva de cliente de Minecraft. Diseñada con una interfaz azul noche limpia, una identidad única y opciones de personalización.",explore:"Explorar el cliente",getAccess:"Obtener acceso",builtDifferent:"Hecho para destacar",experience:"La experiencia NAISHA",experienceText:"Una interfaz oscura y minimalista con una identidad azul noche intensa.",identity:"Identidad propia",identityText:"Un estilo visual reconocible, desde el emblema de la flor hasta la interfaz.",custom:"Personalización",customText:"Una experiencia diseñada para adaptar el cliente a tu estilo.",updates:"Actualizaciones",updatesText:"Un espacio para anuncios, notas de versión y mejoras futuras.",showcaseTitle:"Showcase",showcaseText:"Una primera vista de la identidad visual de NAISHA. Añade aquí las capturas y vídeos reales del nuevo cliente cuando estén listos.",gameplayPreview:"VISTA PREVIA DEL JUEGO",clientPreview:"VISTA PREVIA DE LA INTERFAZ",featuresTitle:"Funciones",featuresText:"Un resumen inicial. Añade aquí los módulos exactos y las versiones de Minecraft compatibles antes de publicar.",interface:"Interfaz moderna",interfaceText:"Un diseño limpio con un tema azul oscuro consistente.",settings:"Ajustes configurables",settingsText:"Presenta las opciones de configuración y personalización disponibles en tu versión.",compatibility:"Compatibilidad",compatibilityText:"Indica las versiones, loaders y requisitos probados cuando estén confirmados.",purchaseTitle:"Elige tu acceso",purchaseText:"Pago único. El precio mostrado depende del idioma seleccionado en la web.",oneTime:"Pago único",oneTimeEs:"Pago único",englishPrice:"Para visitantes en inglés",spanishPrice:"Precio especial para visitantes en español",buyNow:"Comprar",buyNowEs:"Comprar",checkoutTitle:"Redirigiendo a Discord",checkoutText:"Todas las compras de NAISHA Client se realizan directamente en nuestro servidor oficial de Discord. Abre un ticket allí para completar tu compra.",checkoutCardTitle:"Te estamos redirigiendo a Discord",checkoutBtn:"Ir a Discord ahora",checkoutBack:"Volver",priceNote:"La visualización del precio depende del idioma: cada visitante puede cambiar entre EN / ES manualmente. Antes del lanzamiento, conecta un sistema de pago seguro y publica condiciones claras de elegibilidad, reembolsos y soporte. No uses el idioma como sustituto del país.",youtubeText:"Mira showcases oficiales, avances del juego y novedades en nuestro canal.",youtubePlaceholder:"@NaishaClient en YouTube",youtubeHint:"Visita el canal oficial para ver los próximos vídeos y showcases.",youtubeButton:"Abrir YouTube",discordText:"Únete a la comunidad para recibir anuncios, soporte y actualizaciones.",discordButton:"Abrir Discord",footer:"Proyecto independiente. No afiliado a Mojang ni Microsoft."}
+};
+let lang=(navigator.language||"en").toLowerCase().startsWith("es")?"es":"en";
+function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.textContent=translations[lang][key]});document.getElementById("enBtn").classList.toggle("active",lang==="en");document.getElementById("esBtn").classList.toggle("active",lang==="es")}
+function setLang(value){lang=value;applyLanguage()}
+function showPage(id){if(id!=="checkout"&&typeof redirectTimer!=="undefined"&&redirectTimer){clearInterval(redirectTimer);redirectTimer=null;}document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".navlinks button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("navlinks").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".navlinks button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.getElementById("enBtn").onclick=()=>setLang("en");document.getElementById("esBtn").onclick=()=>setLang("es");document.getElementById("menuBtn").onclick=()=>document.getElementById("navlinks").classList.toggle("open");
+let redirectTimer=null;
+function updateRedirectText(sec){
+  const el=document.getElementById("redirectStatus");
+  if(!el)return;
+  el.textContent=lang==="es"?`Abriendo Discord en ${sec}s... Si no se abre automáticamente, haz clic en el botón de abajo.`:`Opening Discord in ${sec}s... If it doesn't open automatically, click the button below.`;
+}
+function goCheckout(){
+  clearInterval(redirectTimer);
+  showPage("checkout");
+  let sec=4;
+  updateRedirectText(sec);
+  redirectTimer=setInterval(()=>{
+    sec--;
+    if(sec<=0){
+      clearInterval(redirectTimer);
+      redirectTimer=null;
+      window.open("https://discord.gg/CjTkQGU3gb","_blank","noopener,noreferrer");
+      updateRedirectText(0);
+    }else{
+      updateRedirectText(sec);
+    }
+  },1000);
+}
+function cancelCheckout(){
+  clearInterval(redirectTimer);
+  redirectTimer=null;
+  showPage("purchase");
+}
+document.getElementById("year").textContent=new Date().getFullYear();applyLanguage();
+</script>
+</body>
+</html>
